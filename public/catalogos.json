@@ -1,0 +1,1962 @@
+{
+    "success": true,
+    "data": {
+        "version": "2026-11-07T14:51:26.000Z",
+        "generales": {
+            "sintomas": [
+                "Cansancio Extremo",
+                "Dolor Articular",
+                "Dolor de Espalda",
+                "Mareos / Vértigo",
+                "Dolor de Cabeza",
+                "Visión Borrosa",
+                "Acidez Estomacal",
+                "Estreñimiento",
+                "Palpitaciones",
+                "Calambres",
+                "Zumbido en Oídos",
+                "Falta de Aire",
+                "Boca Seca",
+                "Hinchazón de Pies",
+                "Insomnio",
+                "Sofocos / Calores",
+                "Náuseas",
+                "Dificultad al Orinar",
+                "Pérdida de Memoria",
+                "Temblores"
+            ],
+            "habitos": [
+                "No hago ejercicio regular",
+                "Bebo poca agua",
+                "Mucha comida rápida",
+                "Exceso de azúcar / dulces",
+                "Fumo tabaco / vapeo",
+                "Consumo alcohol frecuente",
+                "Duermo menos de 6 horas",
+                "Paso mucho tiempo sentado",
+                "No tengo una dieta balanceada",
+                "Como a deshoras o salto comidas",
+                "Tomo gaseosas o refrescos",
+                "Como con mucha sal",
+                "Como frituras seguido",
+                "Vivo con mucho estrés"
+            ],
+            "reglasHabitosPorSintoma": [
+                {
+                    "palabras": [
+                        "insomnio",
+                        "dificultad para dormirse",
+                        "despertar varias veces",
+                        "despertar muy temprano",
+                        "sueno que no descansa",
+                        "somnolencia"
+                    ],
+                    "habitos": [
+                        "Tomo café en la tarde o noche",
+                        "Uso el celular o la TV en la cama",
+                        "Me acuesto a horas distintas",
+                        "Duermo siestas largas"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "cansancio",
+                        "agotamiento",
+                        "debilidad o falta de fuerza"
+                    ],
+                    "habitos": [
+                        "Duermo menos de 6 horas",
+                        "Tomo jugos azucarados",
+                        "Como a deshoras o salto comidas",
+                        "No hago ejercicio regular"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "dolor de cabeza",
+                        "lado de la cabeza",
+                        "dolor que palpita"
+                    ],
+                    "habitos": [
+                        "Duermo menos de 6 horas",
+                        "Tomo mucho café",
+                        "Como a deshoras o salto comidas",
+                        "Paso muchas horas en pantallas",
+                        "Bebo poca agua"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "acidez",
+                        "ardor en el estomago",
+                        "boca del estomago",
+                        "llenura",
+                        "nauseas",
+                        "pesadez despues de comer",
+                        "digestion lenta",
+                        "dolor entre comidas"
+                    ],
+                    "habitos": [
+                        "Ceno tarde y me acuesto enseguida",
+                        "Como comida muy picante",
+                        "Tomo mucho café",
+                        "Como frituras seguido",
+                        "Paso muchas horas sin comer"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "estrenimiento",
+                        "heces duras",
+                        "evacuar",
+                        "evacuacion incompleta",
+                        "hemorroides"
+                    ],
+                    "habitos": [
+                        "Bebo poca agua",
+                        "Como poca verdura o fibra",
+                        "Aguanto las ganas de ir al baño"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "gases",
+                        "hinchazon abdominal",
+                        "diarrea",
+                        "colicos abdominales"
+                    ],
+                    "habitos": [
+                        "Como mucha comida procesada",
+                        "Tomo leche aunque me cae mal",
+                        "Como mucho pan, arroz o harinas",
+                        "Vivo con mucho estrés"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "hinchazon de pies",
+                        "manos hinchadas",
+                        "parpados hinchados",
+                        "retencion de liquidos",
+                        "piernas pesadas"
+                    ],
+                    "habitos": [
+                        "Como con mucha sal",
+                        "Paso muchas horas de pie",
+                        "Paso mucho tiempo sentado"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "orinar",
+                        "orina",
+                        "vejiga"
+                    ],
+                    "habitos": [
+                        "Tomo muchos líquidos de noche",
+                        "Aguanto las ganas de orinar",
+                        "Tomo café o alcohol de noche"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "mareos",
+                        "aturdimiento",
+                        "desmayos",
+                        "todo gira"
+                    ],
+                    "habitos": [
+                        "Bebo poca agua",
+                        "Me levanto de golpe",
+                        "Paso muchas horas sin comer"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "palpitaciones",
+                        "temblores",
+                        "nervios",
+                        "nerviosismo",
+                        "inquietud"
+                    ],
+                    "habitos": [
+                        "Tomo mucho café",
+                        "Tomo bebidas energéticas",
+                        "Vivo con mucho estrés"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "dolor de espalda",
+                        "mover el cuello",
+                        "baja por la pierna",
+                        "baja por el brazo",
+                        "dolor en la nuca"
+                    ],
+                    "habitos": [
+                        "Paso mucho tiempo sentado",
+                        "Levanto cosas pesadas",
+                        "Manejo muchas horas al día"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "dolor articular",
+                        "articulaciones",
+                        "articulacion",
+                        "rodillas"
+                    ],
+                    "habitos": [
+                        "Como embutidos o comida enlatada",
+                        "Exceso de azúcar / dulces",
+                        "Hago trabajo pesado o repetitivo"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "falta de aire",
+                        "ahogo",
+                        "tos",
+                        "silbido en el pecho",
+                        "opresion en el pecho"
+                    ],
+                    "habitos": [
+                        "Fumo o vivo con fumadores",
+                        "Cocino con leña o carbón",
+                        "Hay humedad o moho en mi casa"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "sofocos",
+                        "calores",
+                        "sudores nocturnos",
+                        "sudoracion excesiva"
+                    ],
+                    "habitos": [
+                        "Tomo mucho café",
+                        "Tomo bebidas energéticas",
+                        "Consumo alcohol frecuente"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "picazon en la piel",
+                        "piel seca",
+                        "placas rojas",
+                        "piel engrosada",
+                        "ardor en la piel"
+                    ],
+                    "habitos": [
+                        "Me baño con agua muy caliente",
+                        "Bebo poca agua",
+                        "Vivo con mucho estrés"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "vision",
+                        "lentes",
+                        "leer"
+                    ],
+                    "habitos": [
+                        "Paso muchas horas en pantallas",
+                        "No me reviso la vista hace años",
+                        "Salgo al sol sin lentes oscuros"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "memoria",
+                        "concentracion",
+                        "olvido"
+                    ],
+                    "habitos": [
+                        "Duermo menos de 6 horas",
+                        "Casi no leo ni ejercito la mente",
+                        "Paso muchas horas en pantallas"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "sed excesiva",
+                        "hambre constante",
+                        "ansiedad por comer"
+                    ],
+                    "habitos": [
+                        "Tomo gaseosas o refrescos",
+                        "Tomo jugos azucarados",
+                        "Exceso de azúcar / dulces"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "calambres"
+                    ],
+                    "habitos": [
+                        "Bebo poca agua",
+                        "Consumo pocos lácteos o calcio"
+                    ]
+                },
+                {
+                    "palabras": [
+                        "zumbido"
+                    ],
+                    "habitos": [
+                        "Escucho música a volumen alto",
+                        "Tomo mucho café",
+                        "Como con mucha sal"
+                    ]
+                }
+            ]
+        },
+        "diagnosticos": [
+            {
+                "clave": "Diabetes",
+                "grupo": "principal",
+                "alias": [
+                    "diabetes",
+                    "diabetico",
+                    "diabetica",
+                    "azucar alta",
+                    "glucosa alta",
+                    "prediabetes",
+                    "pre diabetes",
+                    "resistencia a la insulina"
+                ],
+                "sintomas": [
+                    "Sed Excesiva",
+                    "Orinar con Frecuencia",
+                    "Hambre Constante",
+                    "Cansancio Extremo",
+                    "Visión Borrosa",
+                    "Heridas que Tardan en Sanar",
+                    "Hormigueo o Ardor en Pies y Manos",
+                    "Boca Seca",
+                    "Pérdida de Peso sin Razón",
+                    "Infecciones Frecuentes"
+                ],
+                "habitos": [
+                    "Tomo gaseosas o refrescos",
+                    "Tomo jugos azucarados",
+                    "Exceso de azúcar / dulces",
+                    "Como mucho pan, arroz o harinas",
+                    "Como poca verdura o fibra",
+                    "Uso endulzantes artificiales",
+                    "No hago ejercicio regular",
+                    "Como por ansiedad o nervios",
+                    "Duermo menos de 6 horas",
+                    "No mido mi azúcar en casa"
+                ],
+                "emociones": [
+                    "Me agota controlar mi diabetes",
+                    "Me da miedo que me baje el azúcar",
+                    "Me desanima seguir el tratamiento"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Presión Alta",
+                "grupo": "principal",
+                "alias": [
+                    "presion alta",
+                    "hipertension",
+                    "hipertenso",
+                    "hipertensa",
+                    "presion arterial alta",
+                    "tension alta"
+                ],
+                "sintomas": [
+                    "Dolor de Cabeza",
+                    "Mareos / Vértigo",
+                    "Visión Borrosa",
+                    "Zumbido en Oídos",
+                    "Palpitaciones",
+                    "Enrojecimiento de la Cara",
+                    "Manos Hinchadas",
+                    "Dolor en la Nuca",
+                    "Sangrado de Nariz",
+                    "Dolor o Presión en el Pecho"
+                ],
+                "habitos": [
+                    "Como con mucha sal",
+                    "Como embutidos o comida enlatada",
+                    "Mucha comida rápida",
+                    "No hago ejercicio regular",
+                    "Vivo con mucho estrés",
+                    "Fumo tabaco / vapeo",
+                    "Consumo alcohol frecuente",
+                    "Duermo menos de 6 horas",
+                    "Dejo la pastilla si me siento bien",
+                    "No me mido la presión en casa"
+                ],
+                "emociones": [
+                    "Me enojo o me irrito con facilidad",
+                    "Vivo preocupado/a casi todo el día"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Colesterol Alto",
+                "grupo": "principal",
+                "alias": [
+                    "colesterol",
+                    "colesterol alto",
+                    "hipercolesterolemia",
+                    "trigliceridos",
+                    "dislipidemia"
+                ],
+                "sintomas": [
+                    "Dolor en las Piernas al Caminar",
+                    "Pies Fríos o Pálidos",
+                    "Heridas que Tardan en Sanar",
+                    "Bolitas Amarillas en los Párpados",
+                    "Dolor o Presión en el Pecho"
+                ],
+                "habitos": [
+                    "Como frituras seguido",
+                    "Como mucha carne con grasa",
+                    "Cocino con manteca o mantequilla",
+                    "Mucha comida rápida",
+                    "Casi no como pescado ni nueces",
+                    "Hago dieta keto o de solo carne",
+                    "No hago ejercicio regular",
+                    "Fumo tabaco / vapeo",
+                    "Vivo con mucho estrés"
+                ],
+                "emociones": [
+                    "Vivo preocupado/a casi todo el día"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Artritis / Artrosis",
+                "grupo": "principal",
+                "alias": [
+                    "artritis",
+                    "artrosis",
+                    "osteoartritis",
+                    "osteoartrosis",
+                    "reumatismo",
+                    "reumatoide"
+                ],
+                "sintomas": [
+                    "Dolor Articular",
+                    "Rigidez al Despertar",
+                    "Articulaciones Hinchadas",
+                    "Dificultad para Moverse",
+                    "Dolor de Rodillas o Cadera",
+                    "Dolor en Manos y Dedos",
+                    "Dolor que Empeora con el Frío",
+                    "Articulaciones Deformadas"
+                ],
+                "habitos": [
+                    "Como mucho pan, arroz o harinas",
+                    "Exceso de azúcar / dulces",
+                    "Como embutidos o comida enlatada",
+                    "Hago trabajo pesado o repetitivo",
+                    "No hago ejercicio regular",
+                    "Paso mucho tiempo sentado",
+                    "Tomo pastillas para el dolor",
+                    "Vivo con mucho estrés"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Osteoporosis",
+                "grupo": "principal",
+                "alias": [
+                    "osteoporosis",
+                    "osteopenia"
+                ],
+                "sintomas": [
+                    "Dolor de Espalda",
+                    "Dolor de Huesos",
+                    "Pérdida de Estatura",
+                    "Espalda Encorvada",
+                    "Fracturas con Golpes Leves"
+                ],
+                "habitos": [
+                    "Consumo pocos lácteos o calcio",
+                    "Casi no tomo sol",
+                    "No hago ejercicio regular",
+                    "Fumo tabaco / vapeo",
+                    "Consumo alcohol frecuente",
+                    "Tomo corticoides (cortisona)",
+                    "Tomo omeprazol por mucho tiempo"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Hipotiroidismo",
+                "grupo": "principal",
+                "alias": [
+                    "hipotiroidismo",
+                    "tiroides lenta",
+                    "hashimoto"
+                ],
+                "sintomas": [
+                    "Cansancio Extremo",
+                    "Aumento de Peso",
+                    "Sensación de Frío Constante",
+                    "Piel Seca",
+                    "Caída de Cabello",
+                    "Estreñimiento",
+                    "Retención de Líquidos",
+                    "Lentitud al Pensar o Moverse"
+                ],
+                "habitos": [
+                    "Como mucho pan, arroz o harinas",
+                    "Exceso de azúcar / dulces",
+                    "Como mucho brócoli o coliflor",
+                    "Como poco pescado o mariscos",
+                    "Como a deshoras o salto comidas",
+                    "Vivo con mucho estrés",
+                    "Duermo menos de 6 horas",
+                    "No hago ejercicio regular",
+                    "Consumo alcohol frecuente"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Gastritis / Úlcera",
+                "grupo": "principal",
+                "alias": [
+                    "gastritis",
+                    "ulcera",
+                    "ulceras",
+                    "helicobacter",
+                    "pylori",
+                    "reflujo",
+                    "hernia hiatal",
+                    "acidez"
+                ],
+                "sintomas": [
+                    "Ardor en el Estómago",
+                    "Dolor en la Boca del Estómago",
+                    "Dolor Entre Comidas o de Noche",
+                    "Acidez Estomacal",
+                    "Náuseas",
+                    "Falta de Apetito",
+                    "Llenura Rápida al Comer",
+                    "Heces Negras o con Sangre",
+                    "Vómitos con Sangre"
+                ],
+                "habitos": [
+                    "Tomo pastillas para el dolor",
+                    "Consumo alcohol frecuente",
+                    "Como comida muy picante",
+                    "Tomo mucho café",
+                    "Como frituras seguido",
+                    "Ceno tarde y me acuesto enseguida",
+                    "Como porciones grandes",
+                    "Paso muchas horas sin comer",
+                    "Fumo tabaco / vapeo"
+                ],
+                "emociones": [
+                    "Los nervios me empeoran el estómago"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Problemas de Próstata",
+                "grupo": "principal",
+                "alias": [
+                    "prostata",
+                    "prostatitis",
+                    "hiperplasia prostatica"
+                ],
+                "sintomas": [
+                    "Orinar Mucho de Noche",
+                    "Ganas Urgentes de Orinar",
+                    "Dificultad al Orinar",
+                    "Chorro Débil o Entrecortado",
+                    "Goteo al Terminar de Orinar",
+                    "Sensación de No Vaciar la Vejiga",
+                    "Escapes de Orina",
+                    "Dolor al Orinar o Eyacular",
+                    "Orina con Color u Olor Extraño",
+                    "Sangre en la Orina"
+                ],
+                "habitos": [
+                    "Tomo muchos líquidos de noche",
+                    "Tomo café o alcohol de noche",
+                    "Aguanto las ganas de orinar",
+                    "Tomo antigripales seguido",
+                    "No hago ejercicio regular",
+                    "Vivo con mucho estrés"
+                ],
+                "emociones": [
+                    "Vivo preocupado/a casi todo el día"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Menopausia",
+                "grupo": "principal",
+                "alias": [
+                    "menopausia",
+                    "climaterio",
+                    "perimenopausia",
+                    "premenopausia"
+                ],
+                "sintomas": [
+                    "Sofocos / Calores",
+                    "Sudores Nocturnos",
+                    "Menstruación Irregular",
+                    "Insomnio",
+                    "Cambios de Humor o Irritabilidad",
+                    "Ansiedad o Nerviosismo",
+                    "Sequedad Vaginal",
+                    "Escapes de Orina",
+                    "Infección Urinaria Frecuente",
+                    "Aumento de Peso"
+                ],
+                "habitos": [
+                    "Tomo mucho café",
+                    "Tomo bebidas energéticas",
+                    "Consumo alcohol frecuente",
+                    "Fumo tabaco / vapeo",
+                    "Vivo con mucho estrés",
+                    "Como a deshoras o salto comidas",
+                    "Consumo pocos lácteos o calcio",
+                    "No hago ejercicio regular"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Cardiopatía",
+                "grupo": "principal",
+                "alias": [
+                    "cardiopatia",
+                    "corazon",
+                    "cardiaco",
+                    "cardiaca",
+                    "insuficiencia cardiaca",
+                    "arritmia",
+                    "soplo",
+                    "infarto",
+                    "ataque al corazon",
+                    "ataque cardiaco"
+                ],
+                "sintomas": [
+                    "Falta de Aire",
+                    "Dolor o Presión en el Pecho",
+                    "Palpitaciones",
+                    "Hinchazón de Pies",
+                    "Cansancio con Poco Esfuerzo",
+                    "Ahogo al Acostarse",
+                    "Mareos / Vértigo",
+                    "Labios o Uñas Morados"
+                ],
+                "habitos": [
+                    "Fumo tabaco / vapeo",
+                    "Como con mucha sal",
+                    "Como frituras seguido",
+                    "Consumo alcohol frecuente",
+                    "No hago ejercicio regular",
+                    "Vivo con mucho estrés",
+                    "Tomo bebidas energéticas",
+                    "Dejo la pastilla si me siento bien"
+                ],
+                "emociones": [
+                    "Me enojo o me irrito con facilidad",
+                    "Vivo preocupado/a casi todo el día",
+                    "Suelo pensar que todo saldrá mal"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Asma",
+                "grupo": "principal",
+                "alias": [
+                    "asma",
+                    "asmatico",
+                    "asmatica"
+                ],
+                "sintomas": [
+                    "Falta de Aire",
+                    "Silbido en el Pecho",
+                    "Opresión en el Pecho",
+                    "Tos de Noche o en la Mañana",
+                    "Ahogo al Hacer Ejercicio",
+                    "Ahogo con Polvo, Humo o Frío",
+                    "Empeora con Resfríos o Gripe"
+                ],
+                "habitos": [
+                    "Fumo o vivo con fumadores",
+                    "Tengo mascotas dentro de casa",
+                    "Hay mucho polvo en mi casa",
+                    "Hay humedad o moho en mi casa",
+                    "Uso cloro o químicos al limpiar",
+                    "Cocino con leña o carbón",
+                    "Uso el inhalador solo en crisis"
+                ],
+                "emociones": [
+                    "Me da miedo quedarme sin aire"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "EPOC (Pulmones)",
+                "grupo": "principal",
+                "alias": [
+                    "epoc",
+                    "enfisema",
+                    "bronquitis cronica",
+                    "pulmon",
+                    "pulmones"
+                ],
+                "sintomas": [
+                    "Falta de Aire",
+                    "Ahogo al Hacer Ejercicio",
+                    "Tos con Flema",
+                    "Tos Todos los Días",
+                    "Silbido en el Pecho",
+                    "Opresión en el Pecho",
+                    "Cansancio Extremo",
+                    "Resfríos o Bronquitis Frecuentes",
+                    "Hinchazón de Pies",
+                    "Pérdida de Peso sin Razón"
+                ],
+                "habitos": [
+                    "Fumo o vivo con fumadores",
+                    "Cocino con leña o carbón",
+                    "Trabajo con polvo, humo o químicos",
+                    "No hago ejercicio regular",
+                    "Uso el inhalador solo en crisis"
+                ],
+                "emociones": [
+                    "Me da miedo quedarme sin aire"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Migraña Crónica",
+                "grupo": "principal",
+                "alias": [
+                    "migrana",
+                    "migranas",
+                    "jaqueca",
+                    "cefalea"
+                ],
+                "sintomas": [
+                    "Dolor en un Lado de la Cabeza",
+                    "Dolor que Palpita",
+                    "Molestia con Luz, Ruido u Olores",
+                    "Náuseas",
+                    "Luces o Destellos Antes del Dolor",
+                    "Dolor que Empeora al Moverse",
+                    "Agotamiento Después de la Crisis"
+                ],
+                "habitos": [
+                    "Como a deshoras o salto comidas",
+                    "Duermo menos de 6 horas",
+                    "Vivo con mucho estrés",
+                    "Tomo mucho café",
+                    "Consumo alcohol frecuente",
+                    "Fumo o vivo con fumadores",
+                    "Como quesos maduros o chocolate",
+                    "Como embutidos o comida enlatada",
+                    "Uso perfumes o aromatizantes"
+                ],
+                "emociones": [
+                    "El estrés me provoca dolores de cabeza"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Insuficiencia Renal",
+                "grupo": "principal",
+                "alias": [
+                    "insuficiencia renal",
+                    "renal",
+                    "rinon",
+                    "rinones",
+                    "nefropatia",
+                    "dialisis",
+                    "dano renal",
+                    "enfermedad renal"
+                ],
+                "sintomas": [
+                    "Hinchazón de Pies",
+                    "Cara o Párpados Hinchados",
+                    "Orina con Espuma",
+                    "Orinar Poco",
+                    "Cansancio Extremo",
+                    "Picazón en la Piel",
+                    "Calambres",
+                    "Falta de Apetito"
+                ],
+                "habitos": [
+                    "Como con mucha sal",
+                    "Como mucha carne o proteína",
+                    "Hago dieta keto o de solo carne",
+                    "Tomo pastillas para el dolor",
+                    "Tomo gaseosas o refrescos",
+                    "No controlo mi azúcar ni presión",
+                    "Dejo la pastilla si me siento bien"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Glaucoma / Cataratas",
+                "grupo": "principal",
+                "alias": [
+                    "glaucoma",
+                    "catarata",
+                    "cataratas"
+                ],
+                "sintomas": [
+                    "Visión Borrosa",
+                    "Pérdida de Visión de los Lados",
+                    "Colores Desteñidos",
+                    "Molestia con Luces Fuertes",
+                    "Halos Alrededor de las Luces",
+                    "Mala Visión de Noche",
+                    "Visión Doble",
+                    "Dificultad para Leer",
+                    "Cambio Frecuente de Lentes",
+                    "Dolor o Enrojecimiento del Ojo"
+                ],
+                "habitos": [
+                    "Salgo al sol sin lentes oscuros",
+                    "Fumo tabaco / vapeo",
+                    "Consumo alcohol frecuente",
+                    "Tomo corticoides (cortisona)",
+                    "No controlo mi azúcar ni presión",
+                    "Como poca verdura o fibra",
+                    "Olvido mis gotas para los ojos",
+                    "No me reviso la vista hace años"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Insomnio Crónico",
+                "grupo": "principal",
+                "alias": [
+                    "insomnio",
+                    "no puedo dormir",
+                    "no duermo",
+                    "problemas para dormir",
+                    "problemas de sueno",
+                    "trastorno del sueno"
+                ],
+                "sintomas": [
+                    "Dificultad para Dormirse",
+                    "Despertar Varias Veces de Noche",
+                    "Despertar Muy Temprano",
+                    "Sueño que No Descansa",
+                    "Somnolencia Durante el Día",
+                    "Cansancio Extremo",
+                    "Irritabilidad o Mal Humor",
+                    "Falta de Concentración",
+                    "Pérdida de Memoria"
+                ],
+                "habitos": [
+                    "Tomo café en la tarde o noche",
+                    "Uso el celular o la TV en la cama",
+                    "Me acuesto a horas distintas",
+                    "Duermo siestas largas",
+                    "Ceno tarde y me acuesto enseguida",
+                    "Consumo alcohol frecuente",
+                    "Fumo tabaco / vapeo",
+                    "No hago ejercicio regular",
+                    "Vivo con mucho estrés"
+                ],
+                "emociones": [
+                    "No puedo dejar de pensar al acostarme",
+                    "Pasé por algo muy fuerte hace poco"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Ansiedad / Depresión",
+                "grupo": "principal",
+                "alias": [
+                    "ansiedad",
+                    "depresion",
+                    "deprimido",
+                    "deprimida",
+                    "estres",
+                    "panico",
+                    "angustia"
+                ],
+                "sintomas": [
+                    "Nervios o Preocupación Constante",
+                    "Miedo o Inquietud",
+                    "Palpitaciones",
+                    "Tristeza o Sensación de Vacío",
+                    "Pérdida de Interés en las Cosas",
+                    "Culpa o Desesperanza",
+                    "Dormir Mucho o Muy Poco",
+                    "Cansancio Extremo",
+                    "Cambios en el Apetito",
+                    "Irritabilidad o Mal Humor",
+                    "Falta de Concentración",
+                    "Aislarse de los Demás"
+                ],
+                "habitos": [
+                    "Tomo mucho café",
+                    "Consumo alcohol frecuente",
+                    "Fumo tabaco / vapeo",
+                    "No hago ejercicio regular",
+                    "Duermo menos de 6 horas",
+                    "Paso muchas horas en pantallas",
+                    "Como por ansiedad o nervios"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Obesidad",
+                "grupo": "principal",
+                "alias": [
+                    "obesidad",
+                    "sobrepeso",
+                    "obeso",
+                    "obesa"
+                ],
+                "sintomas": [
+                    "Dificultad para Bajar de Peso",
+                    "Ansiedad por Comer",
+                    "Cansancio Extremo",
+                    "Ahogo al Hacer Ejercicio",
+                    "Ronquidos Fuertes",
+                    "Dolor de Rodillas o Cadera",
+                    "Dolor de Espalda",
+                    "Hinchazón de Pies",
+                    "Sudoración Excesiva"
+                ],
+                "habitos": [
+                    "Tomo gaseosas o refrescos",
+                    "Mucha comida rápida",
+                    "Exceso de azúcar / dulces",
+                    "Como porciones grandes",
+                    "Como entre comidas (picoteo)",
+                    "Como por ansiedad o nervios",
+                    "No hago ejercicio regular",
+                    "Paso mucho tiempo sentado",
+                    "Duermo menos de 6 horas"
+                ],
+                "emociones": [
+                    "Me siento mal con mi cuerpo o mi peso"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Ácido Úrico / Gota",
+                "grupo": "principal",
+                "alias": [
+                    "acido urico",
+                    "gota",
+                    "hiperuricemia"
+                ],
+                "sintomas": [
+                    "Dolor en el Dedo Gordo del Pie",
+                    "Articulación Roja y Caliente",
+                    "Articulaciones Hinchadas",
+                    "Dolor Articular",
+                    "Dolor que Aparece de Noche",
+                    "Bolitas Duras en Articulaciones",
+                    "Piedras en los Riñones",
+                    "Dificultad para Caminar"
+                ],
+                "habitos": [
+                    "Como carne roja o vísceras seguido",
+                    "Como mariscos seguido",
+                    "Tomo cerveza seguido",
+                    "Tomo gaseosas o refrescos",
+                    "Tomo diuréticos para la presión",
+                    "Bebo poca agua"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Hígado Graso",
+                "grupo": "principal",
+                "alias": [
+                    "higado graso",
+                    "esteatosis",
+                    "higado"
+                ],
+                "sintomas": [
+                    "Cansancio Extremo",
+                    "Pesadez después de Comer",
+                    "Digestión Lenta",
+                    "Gases o Hinchazón Abdominal",
+                    "Dolor en el Costado Derecho",
+                    "Picazón en la Piel",
+                    "Mal Aliento"
+                ],
+                "habitos": [
+                    "Exceso de azúcar / dulces",
+                    "Tomo gaseosas o refrescos",
+                    "Tomo jugos azucarados",
+                    "Como frituras seguido",
+                    "Consumo alcohol frecuente",
+                    "No hago ejercicio regular",
+                    "Vivo con mucho estrés",
+                    "Bebo poca agua"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Hipertiroidismo",
+                "grupo": "otro",
+                "alias": [
+                    "hipertiroidismo",
+                    "tiroides acelerada",
+                    "enfermedad de graves",
+                    "basedow",
+                    "tirotoxicosis"
+                ],
+                "sintomas": [
+                    "Palpitaciones",
+                    "Pérdida de Peso sin Razón",
+                    "Nerviosismo o Irritabilidad",
+                    "Temblores",
+                    "Sudoración Excesiva",
+                    "Sensación de Calor Constante",
+                    "Insomnio",
+                    "Diarrea Frecuente",
+                    "Cuello Hinchado",
+                    "Ojos Saltones"
+                ],
+                "habitos": [
+                    "Tomo mucho café",
+                    "Tomo bebidas energéticas",
+                    "Vivo con mucho estrés",
+                    "Duermo menos de 6 horas",
+                    "Fumo tabaco / vapeo",
+                    "Tomo suplementos de yodo o algas"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Presión Baja",
+                "grupo": "otro",
+                "alias": [
+                    "presion baja",
+                    "hipotension",
+                    "presion arterial baja",
+                    "tension baja"
+                ],
+                "sintomas": [
+                    "Mareos al Ponerse de Pie",
+                    "Desmayos",
+                    "Cansancio Extremo",
+                    "Debilidad o Falta de Fuerza",
+                    "Somnolencia Durante el Día",
+                    "Visión Borrosa"
+                ],
+                "habitos": [
+                    "Bebo poca agua",
+                    "Me levanto de golpe",
+                    "Paso muchas horas sin comer",
+                    "Como casi sin sal",
+                    "Consumo alcohol frecuente"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Colitis / Colon Irritable",
+                "grupo": "otro",
+                "alias": [
+                    "colitis",
+                    "colon irritable",
+                    "intestino irritable",
+                    "sindrome de intestino irritable",
+                    "sindrome del intestino irritable",
+                    "colon inflamado",
+                    "colitis ulcerosa",
+                    "crohn"
+                ],
+                "sintomas": [
+                    "Cólicos Abdominales",
+                    "Gases o Hinchazón Abdominal",
+                    "Diarrea Frecuente",
+                    "Estreñimiento",
+                    "Alterna Diarrea y Estreñimiento",
+                    "Urgencia para Ir al Baño",
+                    "Sangre en las Heces"
+                ],
+                "habitos": [
+                    "Vivo con mucho estrés",
+                    "Como mucha comida procesada",
+                    "Como mucho pan, arroz o harinas",
+                    "Como comida muy picante",
+                    "Tomo mucho café",
+                    "Como frituras seguido",
+                    "Tomo leche aunque me cae mal",
+                    "Bebo poca agua"
+                ],
+                "emociones": [
+                    "Los nervios me empeoran el estómago"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Neuropatía",
+                "grupo": "otro",
+                "alias": [
+                    "neuropatia",
+                    "neuropatias",
+                    "neuropatia periferica",
+                    "polineuropatia",
+                    "tunel carpiano"
+                ],
+                "sintomas": [
+                    "Hormigueo o Ardor en Pies y Manos",
+                    "Entumecimiento en Pies o Manos",
+                    "Dolor con un Toque Leve",
+                    "Poca Sensibilidad en los Pies",
+                    "Piernas o Brazos Débiles",
+                    "Calambres",
+                    "Problemas de Equilibrio",
+                    "Mareos / Vértigo"
+                ],
+                "habitos": [
+                    "Consumo alcohol frecuente",
+                    "No controlo mi azúcar ni presión",
+                    "Como poca carne, pollo o pescado",
+                    "No hago ejercicio regular",
+                    "Fumo tabaco / vapeo",
+                    "Vivo con mucho estrés",
+                    "Duermo menos de 6 horas"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Várices / Mala Circulación",
+                "grupo": "otro",
+                "alias": [
+                    "varices",
+                    "varice",
+                    "venas varicosas",
+                    "aranitas",
+                    "aranitas vasculares",
+                    "insuficiencia venosa",
+                    "mala circulacion",
+                    "problemas de circulacion",
+                    "circulacion"
+                ],
+                "sintomas": [
+                    "Venas Abultadas en las Piernas",
+                    "Arañitas Vasculares",
+                    "Piernas Pesadas",
+                    "Dolor de Piernas al Final del Día",
+                    "Calambres Nocturnos",
+                    "Picazón o Ardor en las Piernas",
+                    "Hinchazón de Pies",
+                    "Heridas que Tardan en Sanar"
+                ],
+                "habitos": [
+                    "Paso muchas horas de pie",
+                    "Paso mucho tiempo sentado",
+                    "No hago ejercicio regular",
+                    "Bebo poca agua",
+                    "Uso tacones seguido",
+                    "Uso ropa muy ajustada",
+                    "Fumo tabaco / vapeo"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Ovario Poliquístico",
+                "grupo": "otro",
+                "alias": [
+                    "ovario poliquistico",
+                    "ovarios poliquisticos",
+                    "sindrome de ovario poliquistico",
+                    "sindrome de ovarios poliquisticos",
+                    "sop"
+                ],
+                "sintomas": [
+                    "Menstruación Irregular",
+                    "Exceso de Vello",
+                    "Acné Persistente",
+                    "Caída de Cabello",
+                    "Aumento de Peso",
+                    "Dificultad para Bajar de Peso",
+                    "Piel Grasa",
+                    "Manchas Oscuras en Cuello o Axilas",
+                    "Dificultad para Embarazarse"
+                ],
+                "habitos": [
+                    "Exceso de azúcar / dulces",
+                    "Como mucho pan, arroz o harinas",
+                    "Tomo gaseosas o refrescos",
+                    "No hago ejercicio regular",
+                    "Entreno muy intenso a diario",
+                    "Duermo menos de 6 horas",
+                    "Vivo con mucho estrés"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Retención de Líquidos",
+                "grupo": "otro",
+                "alias": [
+                    "retencion de liquidos",
+                    "retencion de liquido",
+                    "retencion de agua",
+                    "edema",
+                    "edemas"
+                ],
+                "sintomas": [
+                    "Hinchazón de Pies",
+                    "Cara o Párpados Hinchados",
+                    "Manos Hinchadas",
+                    "Pesadez e Hinchazón al Despertar",
+                    "Aturdimiento",
+                    "Aumento de Peso",
+                    "Hinchazón con la Menstruación",
+                    "Orinar Poco"
+                ],
+                "habitos": [
+                    "Como con mucha sal",
+                    "Como mucho pan, arroz o harinas",
+                    "Como mucha comida procesada",
+                    "Mucha comida rápida",
+                    "Exceso de azúcar / dulces",
+                    "Paso mucho tiempo sentado",
+                    "No hago ejercicio regular",
+                    "Bebo poca agua",
+                    "Vivo con mucho estrés"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Estreñimiento Crónico",
+                "grupo": "otro",
+                "alias": [
+                    "estrenimiento",
+                    "estrenimiento cronico",
+                    "estrenido",
+                    "estrenida",
+                    "constipacion"
+                ],
+                "sintomas": [
+                    "No Evacuar Todos los Días",
+                    "Heces Duras o Secas",
+                    "Mucho Esfuerzo al Evacuar",
+                    "Evacuación Incompleta",
+                    "Dolor al Evacuar",
+                    "Gases o Hinchazón Abdominal",
+                    "Hemorroides"
+                ],
+                "habitos": [
+                    "Bebo poca agua",
+                    "Como poca verdura o fibra",
+                    "Como mucha comida procesada",
+                    "No hago ejercicio regular",
+                    "Aguanto las ganas de ir al baño",
+                    "Tomo hierro o antiácidos seguido",
+                    "Vivo con mucho estrés"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Cáncer",
+                "grupo": "otro",
+                "alias": [
+                    "cancer",
+                    "tumor",
+                    "tumores",
+                    "leucemia",
+                    "linfoma",
+                    "quimioterapia",
+                    "radioterapia",
+                    "metastasis",
+                    "oncologico"
+                ],
+                "sintomas": [
+                    "Pérdida de Peso sin Razón",
+                    "Cansancio Extremo",
+                    "Dolor Persistente",
+                    "Bultos o Bolitas Nuevas",
+                    "Sangrados Inusuales",
+                    "Falta de Apetito"
+                ],
+                "habitos": [
+                    "Como mucha comida procesada",
+                    "Exceso de azúcar / dulces",
+                    "Fumo tabaco / vapeo",
+                    "Consumo alcohol frecuente",
+                    "Vivo con mucho estrés",
+                    "Como poca verdura o fibra",
+                    "No hago ejercicio regular"
+                ],
+                "emociones": [
+                    "Tengo mucho miedo por mi diagnóstico",
+                    "Me estresa vivir con mi enfermedad"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Fatiga Crónica",
+                "grupo": "otro",
+                "alias": [
+                    "fatiga cronica",
+                    "cansancio cronico",
+                    "sindrome de fatiga cronica",
+                    "agotamiento cronico",
+                    "encefalomielitis"
+                ],
+                "sintomas": [
+                    "Cansancio Extremo",
+                    "Agotamiento Después de Esforzarse",
+                    "Sueño que No Descansa",
+                    "Falta de Concentración",
+                    "Pérdida de Memoria",
+                    "Mareos al Ponerse de Pie",
+                    "Dolores Musculares",
+                    "Dolor de Cabeza"
+                ],
+                "habitos": [
+                    "Duermo menos de 6 horas",
+                    "Uso el celular o la TV en la cama",
+                    "Vivo con mucho estrés",
+                    "Tomo jugos azucarados",
+                    "Exceso de azúcar / dulces",
+                    "Como a deshoras o salto comidas",
+                    "Tomo mucho café",
+                    "No hago ejercicio regular"
+                ],
+                "emociones": [
+                    "El estrés me deja agotado/a"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Hernia de Disco / Ciática",
+                "grupo": "otro",
+                "alias": [
+                    "hernia de disco",
+                    "hernias de disco",
+                    "hernia discal",
+                    "hernias discales",
+                    "disco herniado",
+                    "ciatica",
+                    "nervio ciatico",
+                    "lumbalgia",
+                    "lumbago"
+                ],
+                "sintomas": [
+                    "Dolor de Espalda",
+                    "Dolor que Baja por la Pierna",
+                    "Dolor que Baja por el Brazo",
+                    "Dolor al Mover el Cuello",
+                    "Pierna o Pie Adormecido",
+                    "Piernas o Brazos Débiles",
+                    "Dolor al Toser o Estornudar",
+                    "Dolor al Estar Sentado o de Pie",
+                    "No Poder Controlar Orina o Heces"
+                ],
+                "habitos": [
+                    "Levanto cosas pesadas",
+                    "Hago trabajo pesado o repetitivo",
+                    "Paso mucho tiempo sentado",
+                    "Manejo muchas horas al día",
+                    "No hago ejercicio regular",
+                    "Fumo tabaco / vapeo"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Fibromialgia",
+                "grupo": "otro",
+                "alias": [
+                    "fibromialgia"
+                ],
+                "sintomas": [
+                    "Dolor en Todo el Cuerpo",
+                    "Rigidez al Despertar",
+                    "Cansancio Extremo",
+                    "Sueño que No Descansa",
+                    "Falta de Concentración",
+                    "Pérdida de Memoria",
+                    "Hormigueo en Brazos y Piernas",
+                    "Sensibilidad a Luz, Ruido o Frío"
+                ],
+                "habitos": [
+                    "Duermo menos de 6 horas",
+                    "Vivo con mucho estrés",
+                    "No hago ejercicio regular",
+                    "Paso mucho tiempo sentado",
+                    "Tomo mucho café",
+                    "Tomo pastillas para el dolor"
+                ],
+                "emociones": [
+                    "El estrés me aumenta el dolor"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Anemia",
+                "grupo": "otro",
+                "alias": [
+                    "anemia",
+                    "anemico",
+                    "anemica",
+                    "hierro bajo",
+                    "falta de hierro",
+                    "hemoglobina baja"
+                ],
+                "sintomas": [
+                    "Cansancio Extremo",
+                    "Debilidad o Falta de Fuerza",
+                    "Piel Pálida",
+                    "Sensación de Frío Constante",
+                    "Mareos / Vértigo",
+                    "Falta de Aire",
+                    "Dolor de Cabeza",
+                    "Palpitaciones",
+                    "Irritabilidad o Mal Humor"
+                ],
+                "habitos": [
+                    "Como poca carne, pollo o pescado",
+                    "Como pocos frijoles o lentejas",
+                    "Como poca fruta",
+                    "Soy vegetariano/a",
+                    "Tomo pastillas para el dolor",
+                    "Tomo antiácidos seguido"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Alergias / Rinitis",
+                "grupo": "otro",
+                "alias": [
+                    "alergia",
+                    "alergias",
+                    "alergico",
+                    "alergica",
+                    "rinitis",
+                    "rinitis alergica",
+                    "sinusitis",
+                    "fiebre del heno"
+                ],
+                "sintomas": [
+                    "Estornudos Frecuentes",
+                    "Nariz Tapada o Moqueo",
+                    "Picazón en Ojos, Nariz o Garganta",
+                    "Ojos Llorosos o Rojos",
+                    "Tos o Flema en la Garganta",
+                    "Ojeras"
+                ],
+                "habitos": [
+                    "Tengo mascotas dentro de casa",
+                    "Hay mucho polvo en mi casa",
+                    "Hay humedad o moho en mi casa",
+                    "Fumo o vivo con fumadores",
+                    "Uso perfumes o aromatizantes",
+                    "Uso cloro o químicos al limpiar"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Hemorroides",
+                "grupo": "otro",
+                "alias": [
+                    "hemorroides",
+                    "hemorroide",
+                    "almorranas",
+                    "almorrana"
+                ],
+                "sintomas": [
+                    "Sangre Roja al Evacuar",
+                    "Picazón Anal",
+                    "Dolor Anal al Sentarse",
+                    "Bulto Cerca del Ano",
+                    "Bulto que Sale al Evacuar",
+                    "Mucho Esfuerzo al Evacuar",
+                    "Estreñimiento"
+                ],
+                "habitos": [
+                    "Como poca verdura o fibra",
+                    "Bebo poca agua",
+                    "Hago mucha fuerza al evacuar",
+                    "Paso mucho rato sentado en el baño",
+                    "Levanto cosas pesadas",
+                    "Aguanto las ganas de ir al baño"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Infección Urinaria",
+                "grupo": "otro",
+                "alias": [
+                    "infeccion urinaria",
+                    "infecciones urinarias",
+                    "infeccion de orina",
+                    "infeccion en la orina",
+                    "infeccion de vias urinarias",
+                    "cistitis"
+                ],
+                "sintomas": [
+                    "Dolor o Ardor al Orinar",
+                    "Ganas Urgentes de Orinar",
+                    "Orinar con Frecuencia",
+                    "Presión en el Bajo Vientre",
+                    "Orina con Color u Olor Extraño",
+                    "Sangre en la Orina",
+                    "Fiebre o Escalofríos",
+                    "Dolor en la Espalda o Costado"
+                ],
+                "habitos": [
+                    "Bebo poca agua",
+                    "Aguanto las ganas de orinar",
+                    "No orino después de las relaciones",
+                    "Uso ropa muy ajustada"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Vértigo",
+                "grupo": "otro",
+                "alias": [
+                    "vertigo",
+                    "vertigos",
+                    "laberintitis",
+                    "meniere",
+                    "mareos"
+                ],
+                "sintomas": [
+                    "Sensación de que Todo Gira",
+                    "Problemas de Equilibrio",
+                    "Aturdimiento",
+                    "Náuseas",
+                    "Empeora al Mover la Cabeza",
+                    "Zumbido en Oídos"
+                ],
+                "habitos": [
+                    "Me levanto de golpe",
+                    "Bebo poca agua",
+                    "Como con mucha sal",
+                    "Tomo mucho café",
+                    "Consumo alcohol frecuente",
+                    "Duermo menos de 6 horas"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Piedras en la Vesícula",
+                "grupo": "otro",
+                "alias": [
+                    "vesicula",
+                    "piedras en la vesicula",
+                    "calculos biliares",
+                    "calculos en la vesicula",
+                    "colecistitis",
+                    "colelitiasis",
+                    "litiasis biliar"
+                ],
+                "sintomas": [
+                    "Dolor en el Costado Derecho",
+                    "Dolor Después de Comer Grasas",
+                    "Dolor Hacia el Hombro Derecho",
+                    "Náuseas",
+                    "Vómitos",
+                    "Gases o Hinchazón Abdominal",
+                    "Piel u Ojos Amarillos"
+                ],
+                "habitos": [
+                    "Como frituras seguido",
+                    "Como mucha carne con grasa",
+                    "Hago dietas para bajar rápido",
+                    "Paso muchas horas sin comer",
+                    "Como poca verdura o fibra",
+                    "No hago ejercicio regular"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Lupus",
+                "grupo": "otro",
+                "alias": [
+                    "lupus"
+                ],
+                "sintomas": [
+                    "Dolor Articular",
+                    "Rigidez al Despertar",
+                    "Cansancio Extremo",
+                    "Fiebre sin Razón",
+                    "Mancha Roja en Mejillas y Nariz",
+                    "Sensibilidad al Sol",
+                    "Caída de Cabello",
+                    "Llagas en la Boca",
+                    "Dedos Morados con el Frío",
+                    "Dolor de Pecho al Respirar Hondo"
+                ],
+                "habitos": [
+                    "Salgo al sol sin protector solar",
+                    "Vivo con mucho estrés",
+                    "Duermo menos de 6 horas",
+                    "Fumo tabaco / vapeo",
+                    "Olvido tomar mis medicamentos"
+                ],
+                "emociones": [
+                    "Me estresa vivir con mi enfermedad"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Psoriasis",
+                "grupo": "otro",
+                "alias": [
+                    "psoriasis",
+                    "soriasis",
+                    "psoriasica",
+                    "psoriasico"
+                ],
+                "sintomas": [
+                    "Placas Rojas con Escamas",
+                    "Picazón en la Piel",
+                    "Piel Engrosada o Agrietada",
+                    "Escamas en el Cuero Cabelludo",
+                    "Ardor en la Piel",
+                    "Dolor Articular"
+                ],
+                "habitos": [
+                    "Vivo con mucho estrés",
+                    "Me baño con agua muy caliente",
+                    "Me quemo con el sol seguido",
+                    "Me rasco o lastimo la piel"
+                ],
+                "emociones": [
+                    "El estrés me empeora la piel"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Alzheimer / Demencia",
+                "grupo": "otro",
+                "alias": [
+                    "alzheimer",
+                    "alzheimers",
+                    "demencia",
+                    "demencia senil",
+                    "demencia vascular",
+                    "deterioro cognitivo"
+                ],
+                "sintomas": [
+                    "Olvido de Cosas Recientes",
+                    "Repetir las Mismas Preguntas",
+                    "Perderse en Lugares Conocidos",
+                    "Dificultad para Hablar o Escribir",
+                    "No Reconocer a Familiares",
+                    "Descuido del Aseo Personal",
+                    "Agresividad o Cambios de Conducta"
+                ],
+                "habitos": [
+                    "No hago ejercicio regular",
+                    "Casi no salgo ni converso",
+                    "Casi no leo ni ejercito la mente",
+                    "Duermo menos de 6 horas",
+                    "Consumo alcohol frecuente",
+                    "No controlo mi azúcar ni presión"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Parkinson",
+                "grupo": "otro",
+                "alias": [
+                    "parkinson",
+                    "parkinsonismo"
+                ],
+                "sintomas": [
+                    "Temblores",
+                    "Rigidez en Brazos y Piernas",
+                    "Movimientos Lentos",
+                    "Problemas de Equilibrio",
+                    "Dificultad para Caminar",
+                    "Dificultad para Tragar o Hablar",
+                    "Tristeza o Sensación de Vacío",
+                    "Insomnio"
+                ],
+                "habitos": [
+                    "No hago ejercicio regular",
+                    "Bebo poca agua",
+                    "Como poca verdura o fibra",
+                    "Olvido tomar mis medicamentos",
+                    "Duermo menos de 6 horas",
+                    "Vivo con mucho estrés"
+                ],
+                "emociones": [
+                    "Me estresa vivir con mi enfermedad"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Miomas / Endometriosis",
+                "grupo": "otro",
+                "alias": [
+                    "mioma",
+                    "miomas",
+                    "miomatosis",
+                    "fibroma uterino",
+                    "fibromas uterinos",
+                    "endometriosis",
+                    "adenomiosis"
+                ],
+                "sintomas": [
+                    "Menstruación Abundante",
+                    "Cólicos Menstruales Fuertes",
+                    "Dolor en el Bajo Vientre",
+                    "Sangrado Entre Menstruaciones",
+                    "Vientre Abultado o Pesado",
+                    "Orinar con Frecuencia",
+                    "Dolor en las Relaciones Sexuales",
+                    "Dolor de Espalda",
+                    "Dificultad para Embarazarse",
+                    "Cansancio Extremo"
+                ],
+                "habitos": [
+                    "Como carne roja o vísceras seguido",
+                    "Como poca verdura o fibra",
+                    "Consumo alcohol frecuente",
+                    "No hago ejercicio regular",
+                    "Vivo con mucho estrés"
+                ],
+                "emociones": [
+                    "Me estresa vivir con mi enfermedad"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Apnea del Sueño",
+                "grupo": "otro",
+                "alias": [
+                    "apnea",
+                    "apnea del sueno",
+                    "apnea obstructiva",
+                    "ronquidos"
+                ],
+                "sintomas": [
+                    "Ronquidos Fuertes",
+                    "Pausas en la Respiración al Dormir",
+                    "Despertar con Ahogo",
+                    "Somnolencia Durante el Día",
+                    "Dolor de Cabeza al Despertar",
+                    "Boca Seca",
+                    "Falta de Concentración"
+                ],
+                "habitos": [
+                    "Tomo alcohol antes de dormir",
+                    "Tomo pastillas para dormir",
+                    "Duermo boca arriba",
+                    "No hago ejercicio regular"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Neumonía",
+                "grupo": "otro",
+                "alias": [
+                    "neumonia",
+                    "neumonias",
+                    "pulmonia",
+                    "infeccion pulmonar",
+                    "infeccion en el pulmon",
+                    "infeccion en los pulmones"
+                ],
+                "sintomas": [
+                    "Fiebre o Escalofríos",
+                    "Tos con Flema",
+                    "Falta de Aire",
+                    "Dolor de Pecho al Respirar o Toser",
+                    "Debilidad o Confusión Repentina",
+                    "Cansancio Extremo",
+                    "Náuseas"
+                ],
+                "habitos": [
+                    "Fumo o vivo con fumadores",
+                    "Consumo alcohol frecuente",
+                    "No tengo una dieta balanceada",
+                    "Cocino con leña o carbón"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Bronquitis",
+                "grupo": "otro",
+                "alias": [
+                    "bronquitis",
+                    "bronquitis aguda"
+                ],
+                "sintomas": [
+                    "Tos con Flema",
+                    "Falta de Aire",
+                    "Silbido en el Pecho",
+                    "Opresión en el Pecho",
+                    "Cansancio Extremo"
+                ],
+                "habitos": [
+                    "Fumo o vivo con fumadores",
+                    "Trabajo con polvo, humo o químicos",
+                    "Cocino con leña o carbón",
+                    "Me lavo poco las manos"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Gripe / Resfriado",
+                "grupo": "otro",
+                "alias": [
+                    "gripe",
+                    "gripa",
+                    "influenza",
+                    "resfriado",
+                    "resfrio",
+                    "resfriado comun",
+                    "catarro",
+                    "infeccion respiratoria",
+                    "infecciones respiratorias"
+                ],
+                "sintomas": [
+                    "Fiebre o Escalofríos",
+                    "Dolor de Garganta",
+                    "Nariz Tapada o Moqueo",
+                    "Estornudos Frecuentes",
+                    "Tos",
+                    "Dolores Musculares",
+                    "Dolor de Cabeza",
+                    "Cansancio Extremo"
+                ],
+                "habitos": [
+                    "Me lavo poco las manos",
+                    "Duermo menos de 6 horas",
+                    "Bebo poca agua",
+                    "Fumo o vivo con fumadores",
+                    "Vivo con mucho estrés"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Faringitis / Amigdalitis",
+                "grupo": "otro",
+                "alias": [
+                    "faringitis",
+                    "amigdalitis",
+                    "anginas",
+                    "amigdalas",
+                    "laringitis",
+                    "garganta inflamada",
+                    "infeccion de garganta"
+                ],
+                "sintomas": [
+                    "Dolor de Garganta",
+                    "Dificultad para Tragar",
+                    "Amígdalas Rojas o Hinchadas",
+                    "Puntos Blancos en las Amígdalas",
+                    "Ganglios Inflamados en el Cuello",
+                    "Fiebre o Escalofríos",
+                    "Mal Aliento",
+                    "Ronquera"
+                ],
+                "habitos": [
+                    "Fumo o vivo con fumadores",
+                    "Me lavo poco las manos",
+                    "Bebo poca agua",
+                    "Grito o fuerzo mucho la voz"
+                ],
+                "emociones": [],
+                "medlineplus": []
+            },
+            {
+                "clave": "Cáncer de Pulmón",
+                "grupo": "otro",
+                "alias": [
+                    "cancer de pulmon",
+                    "cancer pulmonar",
+                    "cancer en el pulmon",
+                    "cancer en los pulmones",
+                    "tumor en el pulmon",
+                    "tumor pulmonar"
+                ],
+                "sintomas": [
+                    "Tos que No se Quita",
+                    "Tos con Sangre",
+                    "Dolor o Presión en el Pecho",
+                    "Falta de Aire",
+                    "Silbido en el Pecho",
+                    "Ronquera",
+                    "Pérdida de Peso sin Razón",
+                    "Falta de Apetito",
+                    "Cansancio Extremo"
+                ],
+                "habitos": [
+                    "Fumo o vivo con fumadores",
+                    "Trabajo con polvo, humo o químicos",
+                    "Cocino con leña o carbón",
+                    "No tengo una dieta balanceada"
+                ],
+                "emociones": [
+                    "Tengo mucho miedo por mi diagnóstico",
+                    "Me estresa vivir con mi enfermedad"
+                ],
+                "medlineplus": []
+            },
+            {
+                "clave": "Fibrosis Pulmonar",
+                "grupo": "otro",
+                "alias": [
+                    "fibrosis pulmonar",
+                    "fibrosis",
+                    "enfermedad pulmonar intersticial"
+                ],
+                "sintomas": [
+                    "Falta de Aire",
+                    "Ahogo al Hacer Ejercicio",
+                    "Tos Seca que No Mejora",
+                    "Cansancio Extremo",
+                    "Pérdida de Peso sin Razón",
+                    "Dolores Musculares",
+                    "Dolor Articular",
+                    "Puntas de los Dedos Anchas"
+                ],
+                "habitos": [
+                    "Fumo o vivo con fumadores",
+                    "Trabajo con polvo, humo o químicos",
+                    "Cocino con leña o carbón",
+                    "No hago ejercicio regular"
+                ],
+                "emociones": [
+                    "Me da miedo quedarme sin aire"
+                ],
+                "medlineplus": []
+            }
+        ],
+        "fuente": "NaturMD y MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.)"
+    }
+}
