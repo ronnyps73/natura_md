@@ -2,6 +2,7 @@ import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, Up
 import { Alias } from '../../alias/entities/alias.entity';
 import { DiagnosticoManifestacion } from './diagnostico-manifestacion.entity';
 import { Evaluacion } from '../../../evaluaciones-clinicos/evaluaciones/entities/evaluacion.entity';
+import { Producto } from '../../productos/entities/producto.entity';
 
 @Entity('diagnosticos')
 export class Diagnostico {
@@ -43,4 +44,7 @@ export class Diagnostico {
 
   @OneToMany(() => Evaluacion, (evaluacion) => evaluacion.diagnostico)
   evaluaciones: Evaluacion[];
+
+  @OneToMany(() => Producto, (producto) => producto.diagnostico)
+  productos: Producto[];
 }

@@ -14,7 +14,7 @@ import { IaModule } from './ia/ia.module';
 import { LaboratoriosModule } from './laboratorios/laboratorios/laboratorios.module';
 import { ArchivosModule } from './archivos/archivos/archivos.module';
 import { FilesFtpModule } from './files-ftp/files-ftp.module';
-import { TratamientosModule } from './tratamientos/tratamientos.module';
+import { TratamientosClinicosModule } from './tratamientos-clinicos/tratamientos-clinicos.module';
 
 const REQUIRED_ENV = ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'JWT_SECRET'];
 
@@ -60,7 +60,7 @@ function validateEnv(env: Record<string, unknown>) {
     LaboratoriosModule,
     ArchivosModule,
     FilesFtpModule,
-    TratamientosModule,
+    TratamientosClinicosModule,
   ],
   providers: [
     // El orden importa: throttling → autenticación JWT → roles

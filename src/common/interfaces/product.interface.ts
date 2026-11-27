@@ -14,6 +14,7 @@ export interface ProductImageRaw {
 export interface ProductRaw {
   id: number;
   name: string;
+  short_description: string;
   slug: string;
   permalink: string;
   sku: string;
@@ -40,6 +41,7 @@ export interface Product {
   id: number;
   sku: string;
   name: string;
+  shortDescription: string;
   slug: string;
   url: string;
   inStock: boolean;

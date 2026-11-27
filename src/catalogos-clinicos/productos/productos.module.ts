@@ -3,9 +3,15 @@ import { ProductosService } from './productos.service';
 import { ProductosController } from './productos.controller';
 import { HttpModule } from '@nestjs/axios';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Producto } from './entities/producto.entity';
+import { DiagnosticosModule } from '../diagnosticos/diagnosticos.module';
+import { ProductsWoocommerceService } from './products-woocommerce.service';
 
 @Module({
   imports: [
+    TypeOrmModule.forFeature([Producto]),
+    DiagnosticosModule,
     HttpModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -21,6 +27,6 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
     }),
   ],
   controllers: [ProductosController],
-  providers: [ProductosService],
+  providers: [ProductosService, ProductsWoocommerceService],
 })
 export class ProductosModule {}

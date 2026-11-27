@@ -30,6 +30,7 @@ export function toProduct(productRaw: ProductRaw): Product {
     id: productRaw.id,
     sku: productRaw.sku,
     name: productRaw.name,
+    shortDescription: productRaw.short_description,
     slug: productRaw.slug,
     url: productRaw.permalink,
     inStock: productRaw.stock_status === 'instock',

@@ -15,6 +15,7 @@ import { Diagnostico } from '../../../catalogos-clinicos/diagnosticos/entities/d
 import { EvaluacionManifestacion } from '../../evaluaciones-manifestaciones/entities/evaluacion-manifestacion.entity';
 import { Laboratorio } from 'src/laboratorios/laboratorios/entities/laboratorio.entity';
 import { Plane } from '../../../ia/planes/entities/plane.entity';
+import { ProtocoloDoctor } from '../../../tratamientos-clinicos/protocolos-doctors/entities/protocolo-doctor.entity';
 
 @Entity('evaluaciones')
 @Unique('UQ_evaluacion_consulta_diagnostico', ['consulta', 'diagnostico'])
@@ -53,4 +54,10 @@ export class Evaluacion {
 
   @OneToMany(() => Laboratorio, (laboratorio) => laboratorio.evaluacion)
   laboratorios: Laboratorio[];
+
+  @OneToMany(
+    () => ProtocoloDoctor,
+    (protocoloDoctor) => protocoloDoctor.evaluacion,
+  )
+  protocolosDoctors: ProtocoloDoctor[];
 }

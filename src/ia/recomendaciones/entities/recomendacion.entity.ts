@@ -3,10 +3,10 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Plane } from '../../planes/entities/plane.entity';
-
 export enum TipoRecomendacion {
   ALIMENTACION = 'alimentacion',
   EJERCICIO = 'ejercicio',

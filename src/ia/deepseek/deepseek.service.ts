@@ -2,7 +2,13 @@ import { BadGatewayException, BadRequestException, GatewayTimeoutException, Http
 import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 import { EvaluacionDto } from './dto/evaluacion.dto';
-import { HORARIOS_POR_DEFECTO, MARCA_FUERA_DE_TEMA, MENSAJE_FUERA_DE_TEMA, SYSTEM_PROMPT_CHAT, SYSTEM_PROMPT_EVALUACION } from './evaluacion.prompt';
+import {
+  HORARIOS_POR_DEFECTO,
+  MARCA_FUERA_DE_TEMA,
+  MENSAJE_FUERA_DE_TEMA,
+  SYSTEM_PROMPT_CHAT,
+  SYSTEM_PROMPT_EVALUACION,
+} from './evaluacion.prompt';
 import { ChatDto } from './dto/chat.dto';
 import { firstValueFrom } from 'rxjs';
 import { AxiosError } from 'axios';
@@ -51,8 +57,7 @@ export class DeepseekService {
     private readonly evaluacionService: EvaluacionesService,
     private readonly planesService: PlanesService,
     private readonly recomendacionesService: RecomendacionesService,
-
-  ){
+  ) {
     this.model = config.get<string>('DEEPSEEK_MODEL', 'deepseek-chat');
   }
 
@@ -94,10 +99,20 @@ export class DeepseekService {
         ...(imc !== undefined ? { imc } : {}),
       },
     };
-    const userContent = JSON.stringify({
-      datos: datosEvaluacion,
-      ...(dto.guiaClinica ? { guia_clinica: dto.guiaClinica } : {}),
-    });
+    const nivelEvidencia =
+      tieneSintomas && tieneHabitos
+        ? 'Hay síntomas y hábitos registrados.'
+        : tieneSintomas
+          ? 'Hay síntomas registrados, pero no hábitos.'
+          : 'Hay hábitos registrados, pero no síntomas.';
+    const userContent = [
+      `<paciente>\n${JSON.stringify(datosEvaluacion.paciente)}\n</paciente>`,
+      `<condiciones>\n${JSON.stringify(datosEvaluacion.manifestaciones)}\n</condiciones>`,
+      `<alcance>\n${nivelEvidencia} Genera las secciones alimentacion, ejercicios, remedios, descanso, notas y seguimiento. Basa cada recomendación únicamente en los datos proporcionados y evita recomendaciones generales.\n</alcance>`,
+      ...(dto.guiaClinica
+        ? [`<guia_clinica>\n${dto.guiaClinica}\n</guia_clinica>`]
+        : []),
+    ].join('\n');
 
     const { texto, uso } = await this.completar({
       messages: [
@@ -136,6 +151,7 @@ export class DeepseekService {
       throw new BadGatewayException('La IA devolvió una sección "seguimiento" inválida');
     }
     plan.seguimiento = this.normalizarSeguimiento(plan.seguimiento);
+
     const planGuardado = await this.planesService.create({
       notas: plan.notas,
       seguimiento: plan.seguimiento,
