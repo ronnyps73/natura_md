@@ -1,10 +1,5 @@
 import { Type } from 'class-transformer';
-import {
-  IsInt,
-  IsNotEmpty,
-  IsString,
-  Min
-} from 'class-validator';
+import { IsInt, Min } from 'class-validator';
 
 export class CreateProductoDto {
   @Type(() => Number)
@@ -16,8 +11,4 @@ export class CreateProductoDto {
   @IsInt()
   @Min(1)
   diagnosticoId: number;
-
-  @IsString()
-  @IsNotEmpty()
-  indicaciones: string;
 }

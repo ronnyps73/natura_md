@@ -33,6 +33,11 @@ export class EvaluacionesController {
     return this.evaluacionesService.findOne(id);
   }
 
+  @Get(':id/productos')
+  findOneWithProducts(@Param('id', ParseBigintIdPipe) id: number) {
+    return this.evaluacionesService.findOneWithProducts(id);
+  }
+
   @Get(':id/relations')
   findOneWithRelations(@Param('id', ParseBigintIdPipe) id: number) {
     return this.evaluacionesService.findOneWithRelations(id);

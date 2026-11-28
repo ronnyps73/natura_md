@@ -16,6 +16,7 @@ import { ConsultasService } from '../consultas/consultas.service';
 import { EvaluacionManifestacion } from '../evaluaciones-manifestaciones/entities/evaluacion-manifestacion.entity';
 import { Evaluacion as EvaluacionPersonalizada } from './interfaces/evaluacion.interface';
 import { EvaluacionRelacionesMinimalAll } from './interfaces/evaluacion-relaciones.interface';
+import { EvaluacionConProductos } from './interfaces/evaluacion-productos.interface';
 import { CreateEvaluacionDto } from './dto/create-evaluacion.dto';
 import { UpdateEvaluacionDto } from './dto/update-evaluacion.dto';
 import { Evaluacion } from './entities/evaluacion.entity';
@@ -288,6 +289,73 @@ export class EvaluacionesService {
           ...(evaluacion.sugerencia?.length ? { sugerencia: evaluacion.sugerencia } : {}),
         },
       ],
+    };
+  }
+
+  async findOneWithProducts(id: number): Promise<EvaluacionConProductos> {
+    const evaluacion = await this.evaluacionRepository.findOne({
+      where: { id },
+      relations: {
+        consulta: true,
+        diagnostico: {
+          productos: true,
+        },
+        evaluacionesManifestaciones: {
+          diagnosticoManifestacion: { manifestacion: true },
+        },
+      },
+    });
+    if (!evaluacion) {
+      throw new NotFoundException(`No se encontró la evaluación ${id}.`);
+    }
+
+    const { diagnostico } = evaluacion;
+    const manifestaciones: EvaluacionConProductos['diagnostico']['manifestaciones'] = {
+      sintomas: [],
+      habitos: [],
+      emociones: [],
+    };
+    for (const {
+      diagnosticoManifestacion,
+    } of evaluacion.evaluacionesManifestaciones) {
+      const { manifestacion } = diagnosticoManifestacion;
+      manifestaciones[manifestacion.tipo].push({
+        id: manifestacion.id,
+        nombre: manifestacion.nombre,
+        fuente: manifestacion.fuente ?? null,
+        estado: manifestacion.estado,
+      });
+    }
+
+    return {
+      id: evaluacion.id,
+      sugerencia: evaluacion.sugerencia,
+      consulta: {
+        id: evaluacion.consulta.id,
+        fecha: evaluacion.consulta.fecha,
+        motivo: evaluacion.consulta.motivo ?? null,
+        observacion: evaluacion.consulta.observacion ?? null,
+        estado: evaluacion.consulta.estado,
+      },
+      diagnostico: {
+        id: diagnostico.id,
+        nombre: diagnostico.nombre,
+        slug: diagnostico.slug,
+        grupo: diagnostico.grupo ?? null,
+        resueltas: diagnostico.resueltas ?? null,
+        medlineplus: diagnostico.medlineplus ?? null,
+        orden: diagnostico.orden,
+        activo: diagnostico.activo,
+        manifestaciones,
+        productos: diagnostico.productos.map((producto) => ({
+          id: producto.id,
+          wooCommerceId: producto.wooCommerceId,
+          nombre: producto.nombre,
+          descripcionCorta: producto.descripcionCorta,
+          precio: producto.precio,
+          activo: producto.activo,
+        })),
+      },
     };
   }
 

@@ -24,7 +24,7 @@ export class ProductosService {
   ) {}
 
   async create(dto: CreateProductoDto): Promise<ProductoEntity> {
-    const { wooCommerceId, diagnosticoId, indicaciones } = dto;
+    const { wooCommerceId, diagnosticoId } = dto;
 
     await this.assertNoDuplicate(wooCommerceId, diagnosticoId);
 
@@ -37,7 +37,6 @@ export class ProductosService {
       descripcionCorta: productoWooCommerce.shortDescription,
       precio: productoWooCommerce.pricing.current,
       activo: productoWooCommerce.inStock,
-      indicaciones,
       diagnostico,
     });
 
@@ -55,11 +54,29 @@ export class ProductosService {
 
   async update(id: number, dto: UpdateProductoDto): Promise<ProductoEntity> {
     const producto = await this.findOne(id);
-    const { indicaciones } = dto;
+    const wooCommerceId = dto.wooCommerceId ?? producto.wooCommerceId;
+    const diagnosticoId = dto.diagnosticoId ?? producto.diagnostico.id;
+    await this.assertNoDuplicate(wooCommerceId, diagnosticoId, producto.id);
 
-    if (indicaciones !== undefined) {
-      producto.indicaciones = indicaciones;
+    if (dto.diagnosticoId !== undefined) {
+      producto.diagnostico = await this.diagnosticosService.findOne(
+        dto.diagnosticoId,
+      );
     }
+
+    if (
+      dto.wooCommerceId !== undefined &&
+      dto.wooCommerceId !== producto.wooCommerceId
+    ) {
+      const productoWooCommerce =
+        await this.productsWoocommerceService.findOne(dto.wooCommerceId);
+      producto.wooCommerceId = productoWooCommerce.id;
+      producto.nombre = productoWooCommerce.name;
+      producto.descripcionCorta = productoWooCommerce.shortDescription;
+      producto.precio = productoWooCommerce.pricing.current;
+      producto.activo = productoWooCommerce.inStock;
+    }
+
     await withDatabaseConflict(() => this.productoRepository.save(producto));
     return this.findOne(id);
   }

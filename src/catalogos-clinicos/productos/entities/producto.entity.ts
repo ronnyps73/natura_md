@@ -28,9 +28,6 @@ export class Producto {
   @Column({ type: 'boolean' })
   activo: boolean;
 
-  @Column({ type: 'text' })
-  indicaciones: string;
-
   @ManyToOne(() => Diagnostico, (diagnostico) => diagnostico.productos, {
     nullable: false,
     onDelete: 'CASCADE',
