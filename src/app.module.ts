@@ -40,7 +40,7 @@ function validateEnv(env: Record<string, unknown>) {
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        type: 'mysql',
+        type: 'mariadb',
         host: config.get<string>('DB_HOST'),
         port: Number(config.get('DB_PORT') ?? 3306),
         username: config.get<string>('DB_USER'),
