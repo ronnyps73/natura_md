@@ -359,6 +359,38 @@ export class EvaluacionesService {
     };
   }
 
+  async findOneWithTratamientos(id: number) {
+    const evaluacion = this.evaluacionRepository.findOne({
+      where: { id },
+      relations: {
+        tratamientos: {
+          tratamientoProductos: true
+        }
+      },
+      select: {
+        id: true,
+        sugerencia: true,
+        tratamientos: {
+          id: true,
+          notas: true,
+          prioridad: true,
+          estado: true,
+          tratamientoProductos: {
+            id: true,
+            nombre: true,
+            precio: true,
+            indicaciones: true
+          }
+        }
+      },
+      order: {
+        id: 'DESC'
+      }
+    });
+    if(!evaluacion) throw new NotFoundException(`Evaluación con ID: ${id} no encontrado!`);
+    return evaluacion;
+  }
+
   async update(id: number, dto: UpdateEvaluacionDto): Promise<Evaluacion> {
     const evaluacion = await this.evaluacionRepository.findOneBy({ id: Number(id) });
     if (!evaluacion) {
