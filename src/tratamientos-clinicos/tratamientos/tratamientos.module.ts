@@ -4,9 +4,10 @@ import { EvaluacionesModule } from '../../evaluaciones-clinicos/evaluaciones/eva
 import { TratamientosController } from './tratamientos.controller';
 import { TratamientosService } from './tratamientos.service';
 import { Tratamiento } from './entities/tratamiento.entity';
+import { TratamientoProducto } from './entities/tratamiento-producto.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Tratamiento]), EvaluacionesModule],
+  imports: [TypeOrmModule.forFeature([Tratamiento, TratamientoProducto]), EvaluacionesModule],
   controllers: [TratamientosController],
   providers: [TratamientosService],
   exports: [TratamientosService],

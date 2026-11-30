@@ -4,10 +4,12 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { Evaluacion } from '../../../evaluaciones-clinicos/evaluaciones/entities/evaluacion.entity';
+import { TratamientoProducto } from './tratamiento-producto.entity';
 
 export enum PrioridadTratamiento {
   BAJA = 'baja',
@@ -41,4 +43,7 @@ export class Tratamiento {
   })
   @JoinColumn({ name: 'evaluacion_id' })
   evaluacion: Evaluacion;
+
+  @OneToMany(() => TratamientoProducto, (tratamientoProducto) => tratamientoProducto.tratamiento)
+  tratamientoProductos: TratamientoProducto[];
 }

@@ -15,6 +15,7 @@ import { CreateTratamientoDto } from './dto/create-tratamiento.dto';
 import { GetTratamientosDto } from './dto/get-tratamientos.dto';
 import { UpdateTratamientoDto } from './dto/update-tratamiento.dto';
 import { TratamientosService } from './tratamientos.service';
+import { CreateTratamientoProductoDto } from './dto/create-tratamiento-producto.dto';
 
 @Controller('tratamientos')
 export class TratamientosController {
@@ -23,6 +24,11 @@ export class TratamientosController {
   @Post()
   create(@Body() dto: CreateTratamientoDto) {
     return this.tratamientosService.create(dto);
+  }
+
+  @Post(":tratamientoId/productos")
+  createProductToTratamiento(@Param('tratamientoId', ParseIntPipe) tratamientoId: number, @Body() dto: CreateTratamientoProductoDto) {
+    return this.tratamientosService.createProductToTratamiento(tratamientoId, dto);
   }
 
   @Get()

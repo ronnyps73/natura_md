@@ -29,13 +29,4 @@ export class CreateTratamientoDto {
   @IsInt()
   @Min(1)
   evaluacionId: number;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsArray()
-  @ArrayMinSize(1)
-  @ArrayUnique()
-  @IsInt({ each: true })
-  @Min(1, { each: true })
-  productsIds: number[];
 }
