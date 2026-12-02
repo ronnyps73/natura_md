@@ -359,8 +359,40 @@ export class EvaluacionesService {
     };
   }
 
-  async findOneWithTratamientos(id: number) {
-    const evaluacion = this.evaluacionRepository.findOne({
+  async findOneWithDiagnostico(id: number): Promise<Evaluacion> {
+    const evaluacion = await this.evaluacionRepository.findOne({
+      where: { id },
+      relations: {
+        diagnostico: {
+          productos: true,
+        }
+      },
+      select: {
+        id: true,
+        sugerencia: true,
+        diagnostico: {
+          id: true,
+          nombre: true,
+          slug: true,
+          grupo: true,
+          resueltas: true,
+          productos: {
+            id: true,
+            wooCommerceId: true,
+            nombre: true,
+            descripcionCorta: true,
+            precio: true,
+            activo: true
+          }
+        }
+      }
+    });
+    if(!evaluacion) throw new NotFoundException(`Evaluación con ID: ${id} no encontrado!`);
+    return evaluacion;
+  }
+
+  async findOneWithTratamientos(id: number): Promise<Evaluacion> {
+    const evaluacion = await this.evaluacionRepository.findOne({
       where: { id },
       relations: {
         tratamientos: {
@@ -385,6 +417,32 @@ export class EvaluacionesService {
       },
       order: {
         id: 'DESC'
+      }
+    });
+    if(!evaluacion) throw new NotFoundException(`Evaluación con ID: ${id} no encontrado!`);
+    return evaluacion;
+  }
+
+  async findOneWithPlanes(id: number): Promise<Evaluacion> {
+    const evaluacion = await this.evaluacionRepository.findOne({
+      where: { id },
+      relations: {
+        plan: { recomendaciones: true }
+      },
+      select: {
+        id: true,
+        sugerencia: true,
+        plan: {
+          id: true,
+          notas: true,
+          seguimiento: true,
+          recomendaciones: {
+            id: true,
+            tipo: true,
+            titulo: true,
+            contenido: true
+          }
+        }
       }
     });
     if(!evaluacion) throw new NotFoundException(`Evaluación con ID: ${id} no encontrado!`);

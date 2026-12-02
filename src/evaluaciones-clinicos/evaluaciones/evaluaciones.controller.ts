@@ -38,9 +38,19 @@ export class EvaluacionesController {
     return this.evaluacionesService.findOneWithProducts(id);
   }
 
+  @Get(':id/diagnostico')
+  findOneWithDiagnostico(@Param('id', ParseBigintIdPipe) id: number) {
+    return this.evaluacionesService.findOneWithDiagnostico(id);
+  }
+
   @Get(':id/tratamientos')
   findOneWithTratamientos(@Param('id', ParseBigintIdPipe) id: number) {
     return this.evaluacionesService.findOneWithTratamientos(id);
+  }
+
+  @Get(':id/planes')
+  findOneWithPlanes(@Param('id', ParseBigintIdPipe) id: number) {
+    return this.evaluacionesService.findOneWithPlanes(id);
   }
 
   @Get(':id/relations')
