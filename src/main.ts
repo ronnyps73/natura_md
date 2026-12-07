@@ -24,7 +24,7 @@ async function bootstrap() {
     .build();
 
   const document = SwaggerModule.createDocument(app, swagger);
-  if(document.components) document.components.schemas = {};
+  // if(document.components) document.components.schemas = {};
   SwaggerModule.setup('docs', app, document);
 
   const port = Number(process.env.PORT ?? 3000);

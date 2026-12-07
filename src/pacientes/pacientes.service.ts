@@ -70,6 +70,24 @@ export class PacientesService {
     const paciente = await this.repo.findOne({
       where: { usuarioId },
       relations: { usuario: true },
+      select: {
+        id: true, 
+        nombre: true, 
+        genero: true, 
+        telefono: true, 
+        direccion: true, 
+        peso: true, 
+        altura: true, 
+        alergias: true, 
+        medicamentosActuales: true,
+        enfermedadesCronicas: true, 
+        historialMedico: true,
+        fechaNacimiento: true,
+        usuario: {
+          id: true, 
+          nombre: true, email: true, fotoPerfil: true, proveedor: true
+        }
+      }
     });
     if (!paciente) {
       throw new NotFoundException('No existe un perfil de paciente para este usuario');
