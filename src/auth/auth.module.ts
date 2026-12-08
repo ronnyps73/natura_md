@@ -1,25 +1,19 @@
 import { Module } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { JwtModule } from '@nestjs/jwt';
-import { PassportModule } from '@nestjs/passport';
-import { UsuariosModule } from '../usuarios/usuarios.module';
-import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
-import { JwtStrategy } from './strategies/jwt.strategy';
+import { AuthController } from './auth.controller';
+import { APP_GUARD } from '@nestjs/core';
+import { SessionGuard } from './guards/session.guard';
+import { UsuariosModule } from 'src/usuarios/usuarios.module';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Session } from './entities/session.entity';
 
 @Module({
-  imports: [
-    UsuariosModule,
-    PassportModule,
-    JwtModule.registerAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        secret: config.getOrThrow<string>('JWT_SECRET'),
-        signOptions: { expiresIn: Number(config.get('JWT_EXPIRES_IN') ?? 3600) },
-      }),
-    }),
-  ],
+  imports: [UsuariosModule, TypeOrmModule.forFeature([Session])],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy],
+  providers: [
+    AuthService,
+    { provide: APP_GUARD, useClass: SessionGuard }
+  ],
+  exports: [AuthService]
 })
 export class AuthModule {}

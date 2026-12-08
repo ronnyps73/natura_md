@@ -1,5 +1,6 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
-import { AuthUser } from '../../auth/interfaces/auth-user.interface';
+import { AuthUser } from 'src/auth/interfaces/auth-user.interface';
+// import { AuthUser } from '../../auth-jwt/interfaces/auth-user.interface';
 
 export const CurrentUser = createParamDecorator(
   (data: keyof AuthUser | undefined, ctx: ExecutionContext) => {

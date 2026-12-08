@@ -1,39 +1,39 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { Throttle } from '@nestjs/throttler';
+import { Body, Controller, Delete, Get, Headers, HttpCode, HttpStatus, Param, ParseUUIDPipe, Post } from '@nestjs/common';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { Public } from '../common/decorators/public.decorator';
-import { UsuariosService } from '../usuarios/usuarios.service';
 import { AuthService } from './auth.service';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
+import { AuthUser } from './interfaces/auth-user.interface';
+import { Throttle } from '@nestjs/throttler';
+import { ApiBearerAuth } from '@nestjs/swagger';
+import { UsuariosService } from 'src/usuarios/usuarios.service';
 
 const STRICT = { default: { limit: 5, ttl: 60_000 } }; // 5 intentos / minuto
 
-@ApiTags('auth')
 @Controller('auth')
 export class AuthController {
   constructor(
-    private readonly authService: AuthService,
+    private readonly auth: AuthService,
     private readonly usuariosService: UsuariosService,
   ) {}
 
   @Public()
-  @Throttle(STRICT)
   @Post('register')
-  register(@Body() dto: RegisterDto) {
-    return this.authService.register(dto);
+  @Throttle(STRICT)
+  register(@Body() dto: RegisterDto, @Headers('user-agent') ua?: string) {
+    return this.auth.register(dto, ua);
   }
 
   @Public()
   @Throttle(STRICT)
   @HttpCode(HttpStatus.OK)
   @Post('login')
-  login(@Body() dto: LoginDto) {
-    return this.authService.login(dto);
+  login(@Body() dto: LoginDto, @Headers('user-agent') ua?: string) {
+    return this.auth.login(dto, ua);
   }
 
   @ApiBearerAuth()
@@ -45,23 +45,44 @@ export class AuthController {
   @ApiBearerAuth()
   @HttpCode(HttpStatus.OK)
   @Post('change-password')
-  changePassword(@CurrentUser('id') id: number, @Body() dto: ChangePasswordDto) {
-    return this.authService.changePassword(id, dto);
-  }
-
-  @Public() 
-  @Throttle(STRICT)
-  @HttpCode(HttpStatus.OK)
-  @Post('forgot-password')
-  forgotPassword(@Body() dto: ForgotPasswordDto) {
-    return this.authService.forgotPassword(dto);
+  changePassword(@CurrentUser() user: AuthUser, @Body() dto: ChangePasswordDto) {
+    return this.auth.changePassword(user.id, user.sesionId, dto);
   }
 
   @Public()
   @Throttle(STRICT)
   @HttpCode(HttpStatus.OK)
+  @Post('forgot-password')
+  forgotPassword(@Body() dto: ForgotPasswordDto) {
+    return this.auth.forgotPassword(dto);
+  }
+
+  @Public()
+  @HttpCode(HttpStatus.OK)
   @Post('reset-password')
   resetPassword(@Body() dto: ResetPasswordDto) {
-    return this.authService.resetPassword(dto);
+    return this.auth.resetPassword(dto);
+  }
+
+  @HttpCode(HttpStatus.OK)
+  @Post('logout')
+  logout(@CurrentUser() user: AuthUser) {
+    return this.auth.logout(user.sesionId);
+  }
+
+  @HttpCode(HttpStatus.OK)
+  @Post('logout-all')
+  logoutAll(@CurrentUser() user: AuthUser) {
+    return this.auth.logoutAll(user.id);
+  }
+
+  @Get('sessions')
+  sessions(@CurrentUser() user: AuthUser) {
+    return this.auth.listSessions(user.id, user.sesionId);
+  }
+
+  @Delete('sessions/:id')
+  revokeSession(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
+    return this.auth.revokeSession(user.id, id);
   }
 }
