@@ -3,23 +3,22 @@ import {
   ConflictException,
   Injectable,
   Logger,
-  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { InjectRepository } from '@nestjs/typeorm';
 import { createHash, randomBytes } from 'crypto';
-import { DataSource, IsNull, Not, QueryFailedError, Repository } from 'typeorm';
+import { DataSource, QueryFailedError } from 'typeorm';
+import { EstadoUsuario } from '../common/enums/estado-usuario.enum';
 import { Rol } from '../common/enums/rol.enum';
 import { Paciente } from '../pacientes/entities/paciente.entity';
 import { Usuario } from '../usuarios/entities/usuario.entity';
 import { UsuariosService } from '../usuarios/usuarios.service';
+import { SessionsService } from '../sessions/sessions.service';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
-import { Session } from './entities/session.entity';
 
 const RESET_TOKEN_TTL_MS = 60 * 60 * 1000; // 1 hora
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
@@ -32,7 +31,7 @@ export class AuthService {
     private readonly usuariosService: UsuariosService,
     private readonly config: ConfigService,
     private readonly dataSource: DataSource,
-    @InjectRepository(Session) private readonly sessionRepository: Repository<Session>,
+    private readonly sessionsService: SessionsService,
   ) {}
 
   /** Crea Usuario + Paciente (1:1) en una sola transacción. */
@@ -67,7 +66,7 @@ export class AuthService {
       });
 
       const usuario = await this.usuariosService.findOne(usuarioId, true);
-      const token = await this.createSession(usuario.id, userAgent);
+      const token = await this.sessionsService.create(usuario.id, userAgent);
       return this.buildAuthResponse(usuario, token);
     } catch (error) {
       // Carrera entre dos registros simultáneos con el mismo email (unique violation)
@@ -82,48 +81,21 @@ export class AuthService {
     const usuario = await this.usuariosService.findByEmailWithPassword(dto.email);
     const valido =
       !!usuario?.password && (await this.usuariosService.compare(dto.password, usuario.password));
-    if (!usuario || !valido) throw new UnauthorizedException('Credenciales inválidas');
+    if (!usuario || !valido || usuario.estado !== EstadoUsuario.ACTIVO) {
+      throw new UnauthorizedException('Credenciales inválidas');
+    }
 
     await this.usuariosService.touchLastLogin(usuario.id);
     const { password, ...seguro } = usuario;
-    const token = await this.createSession(usuario.id, userAgent);
+    const token = await this.sessionsService.create(usuario.id, userAgent);
     return this.buildAuthResponse(seguro as Usuario, token);
   }
 
-  /** Cierra la sesión actual. */
-  async logout(sesionId: string) {
-    await this.sessionRepository.update({ id: sesionId, revokedAt: IsNull() }, { revokedAt: new Date() });
-    return { message: 'Sesión cerrada' };
-  }
+  async deleteAccount(usuarioId: number) {
+    await this.usuariosService.remove(usuarioId);
+    await this.sessionsService.logoutAll(usuarioId);
 
-  /** Cierra todas las sessionRepository del usuario. */
-  async logoutAll(usuarioId: number) {
-    await this.sessionRepository.update({ usuarioId, revokedAt: IsNull() }, { revokedAt: new Date() });
-    return { message: 'Todas las sessiones cerradas correctamente' };
-  }
-
-  async listSessions(usuarioId: number, sesionActualId: string) {
-    const lista = await this.sessionRepository.find({
-      where: { usuarioId, revokedAt: IsNull() },
-      order: { lastUsedAt: 'DESC' },
-    });
-    return lista.map((s) => ({
-      id: s.id,
-      userAgent: s.userAgent,
-      creada: s.createdAt,
-      ultimoUso: s.lastUsedAt,
-      actual: s.id === sesionActualId,
-    }));
-  }
-
-  /** Cierra una sesión concreta, solo si pertenece al usuario. */
-  async revokeSession(usuarioId: number, sesionId: string) {
-    const res = await this.sessionRepository.update(
-      { id: sesionId, usuarioId, revokedAt: IsNull() },
-      { revokedAt: new Date() },
-    );
-    if (!res.affected) throw new NotFoundException('Sesión no encontrada');
-    return { message: 'Sesión cerrada' };
+    return { message: 'Cuenta desactivada correctamente' };
   }
 
   async changePassword(usuarioId: number, sesionActualId: string, dto: ChangePasswordDto) {
@@ -137,11 +109,8 @@ export class AuthService {
     }
     await this.usuariosService.setPassword(usuarioId, dto.newPassword);
 
-    // Se cierran las demás sessionRepository; la actual se mantiene
-    await this.sessionRepository.update(
-      { usuarioId, id: Not(sesionActualId), revokedAt: IsNull() },
-      { revokedAt: new Date() },
-    );
+    // Se cierran las demás sesiones; la actual se mantiene.
+    await this.sessionsService.logoutOtherSessions(usuarioId, sesionActualId);
     return { message: 'Contraseña actualizada correctamente' };
   }
 
@@ -170,22 +139,9 @@ export class AuthService {
     const usuario = await this.usuariosService.findByValidResetToken(sha256(dto.token));
     if (!usuario) throw new BadRequestException('Token inválido o expirado');
     await this.usuariosService.setPassword(usuario.id, dto.password);
-    // Cuenta potencialmente comprometida: se cierran todas las sessionRepository
-    await this.logoutAll(usuario.id);
+    // Cuenta potencialmente comprometida: se cierran todas las sesiones.
+    await this.sessionsService.logoutAll(usuario.id);
     return { message: 'Contraseña restablecida correctamente' };
-  }
-
-  /** Genera el token, guarda solo su hash y devuelve el token en claro (única vez). */
-  private async createSession(usuarioId: number, userAgent?: string): Promise<string> {
-    const token = randomBytes(48).toString('base64url');
-    await this.sessionRepository.save(
-      this.sessionRepository.create({
-        usuarioId,
-        userAgent: userAgent?.slice(0, 255) ?? null,
-        tokenHash: sha256(token),
-      }),
-    );
-    return token;
   }
 
   private buildAuthResponse(usuario: Usuario, token: string) {

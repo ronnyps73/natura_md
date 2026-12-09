@@ -9,6 +9,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { Rol } from '../../common/enums/rol.enum';
+import { EstadoUsuario } from '../../common/enums/estado-usuario.enum';
 import { Paciente } from '../../pacientes/entities/paciente.entity';
 
 @Entity('usuarios')
@@ -35,6 +36,13 @@ export class Usuario {
 
   @Column({ type: 'enum', enum: Rol, default: Rol.PACIENTE })
   rol: Rol;
+
+  @Column({
+    type: 'enum',
+    enum: EstadoUsuario,
+    default: EstadoUsuario.ACTIVO,
+  })
+  estado: EstadoUsuario;
 
   /** Se guarda el hash SHA-256 del token, nunca el token en claro. */
   @Column({

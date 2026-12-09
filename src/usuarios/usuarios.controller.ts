@@ -19,6 +19,7 @@ import { Rol } from '../common/enums/rol.enum';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { QueryUsuariosDto } from './dto/query-usuarios.dto';
 import { UpdatePerfilDto } from './dto/update-perfil.dto';
+import { UpdateEstadoUsuarioDto } from './dto/update-estado-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { UsuariosService } from './usuarios.service';
 
@@ -50,6 +51,19 @@ export class UsuariosController {
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.usuariosService.findOne(id, true);
+  }
+
+  @Roles(Rol.ADMIN)
+  @Patch(':id/estado')
+  updateEstado(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser('id') currentUserId: number,
+    @Body() dto: UpdateEstadoUsuarioDto,
+  ) {
+    if (id === currentUserId) {
+      throw new BadRequestException('No puedes cambiar el estado de tu propia cuenta');
+    }
+    return this.usuariosService.updateEstado(id, dto.estado);
   }
 
   @Roles(Rol.ADMIN)

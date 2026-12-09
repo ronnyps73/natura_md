@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Headers, HttpCode, HttpStatus, Param, ParseUUIDPipe, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Headers, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { Public } from '../common/decorators/public.decorator';
 import { AuthService } from './auth.service';
@@ -11,6 +11,7 @@ import { AuthUser } from './interfaces/auth-user.interface';
 import { Throttle } from '@nestjs/throttler';
 import { ApiBearerAuth } from '@nestjs/swagger';
 import { UsuariosService } from 'src/usuarios/usuarios.service';
+import { SessionsService } from 'src/sessions/sessions.service';
 
 const STRICT = { default: { limit: 5, ttl: 60_000 } }; // 5 intentos / minuto
 
@@ -19,6 +20,7 @@ export class AuthController {
   constructor(
     private readonly auth: AuthService,
     private readonly usuariosService: UsuariosService,
+    private readonly sessionsService: SessionsService,
   ) {}
 
   @Public()
@@ -64,25 +66,25 @@ export class AuthController {
     return this.auth.resetPassword(dto);
   }
 
+  @ApiBearerAuth()
+  @HttpCode(HttpStatus.OK)
+  @Delete('delete-account')
+  deleteAccount(@CurrentUser('id') usuarioId: number) {
+    return this.auth.deleteAccount(usuarioId);
+  }
+
   @HttpCode(HttpStatus.OK)
   @Post('logout')
-  logout(@CurrentUser() user: AuthUser) {
-    return this.auth.logout(user.sesionId);
+  async logout(@CurrentUser() user: AuthUser) {
+    await this.sessionsService.logout(user.sesionId);
+    return { message: 'Sesión cerrada' };
   }
 
   @HttpCode(HttpStatus.OK)
   @Post('logout-all')
-  logoutAll(@CurrentUser() user: AuthUser) {
-    return this.auth.logoutAll(user.id);
+  async logoutAll(@CurrentUser('id') usuarioId: number) {
+    await this.sessionsService.logoutAll(usuarioId);
+    return { message: 'Todas las sesiones cerradas correctamente' };
   }
 
-  @Get('sessions')
-  sessions(@CurrentUser() user: AuthUser) {
-    return this.auth.listSessions(user.id, user.sesionId);
-  }
-
-  @Delete('sessions/:id')
-  revokeSession(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
-    return this.auth.revokeSession(user.id, id);
-  }
 }

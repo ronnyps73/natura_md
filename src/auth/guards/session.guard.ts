@@ -5,15 +5,12 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { InjectRepository } from '@nestjs/typeorm';
-import { createHash } from 'crypto';
-import { IsNull, Repository } from 'typeorm';
 import { IS_PUBLIC_KEY } from '../../common/decorators/public.decorator';
+import { EstadoUsuario } from '../../common/enums/estado-usuario.enum';
 import { UsuariosService } from '../../usuarios/usuarios.service';
-import { Session } from '../entities/session.entity';
 import { AuthUser } from '../interfaces/auth-user.interface';
+import { SessionsService } from '../../sessions/sessions.service';
 
-const sha256 = (v: string) => createHash('sha256').update(v).digest('hex');
 const TOUCH_INTERVAL_MS = 5 * 60 * 1000; // actualiza lastUsedAt como máximo cada 5 min
 
 @Injectable()
@@ -21,7 +18,7 @@ export class SessionGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
     private readonly usuarios: UsuariosService,
-    @InjectRepository(Session) private readonly sesiones: Repository<Session>,
+    private readonly sessions: SessionsService,
   ) {}
 
   async canActivate(ctx: ExecutionContext): Promise<boolean> {
@@ -36,13 +33,13 @@ export class SessionGuard implements CanActivate {
     const match = header?.match(/^Bearer\s+(\S+)$/i);
     if (!match) throw new UnauthorizedException();
 
-    const sesion = await this.sesiones.findOne({
-      where: { tokenHash: sha256(match[1]), revokedAt: IsNull() },
-    });
+    const sesion = await this.sessions.findActiveByToken(match[1]);
     if (!sesion) throw new UnauthorizedException();
 
     const usuario = await this.usuarios.findOne(sesion.usuarioId);
-    if (!usuario) throw new UnauthorizedException();
+    if (!usuario || usuario.estado !== EstadoUsuario.ACTIVO) {
+      throw new UnauthorizedException();
+    }
 
     req.user = {
       id: usuario.id,
@@ -52,7 +49,7 @@ export class SessionGuard implements CanActivate {
     } satisfies AuthUser;
 
     if (Date.now() - sesion.lastUsedAt.getTime() > TOUCH_INTERVAL_MS) {
-      void this.sesiones.update(sesion.id, { lastUsedAt: new Date() });
+      void this.sessions.touchLastUsed(sesion.id);
     }
     return true;
   }

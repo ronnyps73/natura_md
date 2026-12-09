@@ -10,7 +10,9 @@ import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcryptjs';
 import { MoreThan, Repository } from 'typeorm';
 import { escapeLike, paginate, Paginated } from '../common/dto/pagination-query.dto';
+import { EstadoUsuario } from '../common/enums/estado-usuario.enum';
 import { Rol } from '../common/enums/rol.enum';
+import { SessionsService } from '../sessions/sessions.service';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { QueryUsuariosDto } from './dto/query-usuarios.dto';
 import { UpdatePerfilDto } from './dto/update-perfil.dto';
@@ -26,6 +28,7 @@ export class UsuariosService implements OnApplicationBootstrap {
   constructor(
     @InjectRepository(Usuario) private readonly repo: Repository<Usuario>,
     private readonly config: ConfigService,
+    private readonly sessionsService: SessionsService,
   ) {}
 
   /** Crea el administrador inicial si ADMIN_EMAIL y ADMIN_PASSWORD están definidos. */
@@ -128,9 +131,22 @@ export class UsuariosService implements OnApplicationBootstrap {
   }
 
   async remove(id: number): Promise<void> {
+    await this.findOne(id);
+    await this.repo.update(id, { estado: EstadoUsuario.INACTIVO });
+  }
+
+  async updateEstado(id: number, estado: EstadoUsuario) {
     const usuario = await this.findOne(id);
-    // El paciente asociado se elimina en cascada (FK ON DELETE CASCADE).
-    await this.repo.remove(usuario);
+    if (usuario.estado !== estado) {
+      await this.sessionsService.logoutAll(id);
+      await this.repo.update(id, { estado });
+    }
+
+    return {
+      message: estado === EstadoUsuario.ACTIVO
+        ? 'Cuenta activada correctamente'
+        : 'Cuenta desactivada correctamente',
+    };
   }
 
   // ---------- soporte para Auth ----------

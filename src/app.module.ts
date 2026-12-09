@@ -3,8 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
-// import { AuthJwtModule } from './auth-jwt/auth-jwt.module';
-// import { JwtAuthGuard } from './auth-jwt/guards/jwt-auth.guard';
+import { SessionGuard } from './auth/guards/session.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 import { PacientesModule } from './pacientes/pacientes.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
@@ -16,6 +15,7 @@ import { ArchivosModule } from './archivos/archivos/archivos.module';
 import { FilesFtpModule } from './files-ftp/files-ftp.module';
 import { TratamientosClinicosModule } from './tratamientos-clinicos/tratamientos-clinicos.module';
 import { AuthModule } from './auth/auth.module';
+import { SessionsModule } from './sessions/sessions.module';
 
 const REQUIRED_ENV = ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'JWT_SECRET'];
 
@@ -63,12 +63,12 @@ function validateEnv(env: Record<string, unknown>) {
     FilesFtpModule,
     TratamientosClinicosModule,
     AuthModule,
+    SessionsModule,
   ],
   providers: [
-    // El orden importa: throttling → autenticación JWT → roles
     // El orden importa: throttling → autenticación de sesión → roles
     { provide: APP_GUARD, useClass: ThrottlerGuard },
-    // { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: SessionGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
   ],
 })
