@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { SessionGuard } from './auth/guards/session.guard';
@@ -16,6 +16,8 @@ import { FilesFtpModule } from './files-ftp/files-ftp.module';
 import { TratamientosClinicosModule } from './tratamientos-clinicos/tratamientos-clinicos.module';
 import { AuthModule } from './auth/auth.module';
 import { SessionsModule } from './sessions/sessions.module';
+import { ResponseInterceptor } from './common/interceptors/response/response.interceptor';
+import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 
 const REQUIRED_ENV = ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'JWT_SECRET'];
 
@@ -70,6 +72,8 @@ function validateEnv(env: Record<string, unknown>) {
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: SessionGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
+    { provide: APP_INTERCEPTOR, useClass: ResponseInterceptor },
+    { provide: APP_FILTER, useClass: HttpExceptionFilter }
   ],
 })
 export class AppModule {}
