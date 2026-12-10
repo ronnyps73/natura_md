@@ -36,7 +36,7 @@ export class ResponseInterceptor implements NestInterceptor {
 
         return {
           success: true,
-          e: 'Operación realizada correctamente',
+          message: 'Operación realizada correctamente',
           data,
         };
       }),
