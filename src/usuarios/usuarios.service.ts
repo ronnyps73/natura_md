@@ -102,6 +102,7 @@ export class UsuariosService implements OnApplicationBootstrap {
   findByEmailWithPassword(email: string): Promise<Usuario | null> {
     return this.repo
       .createQueryBuilder('u')
+      .leftJoinAndSelect('u.paciente', 'p')
       .addSelect('u.password')
       .where('u.email = :email', { email })
       .getOne();
