@@ -17,7 +17,9 @@ import { TratamientosClinicosModule } from './tratamientos-clinicos/tratamientos
 import { AuthModule } from './auth/auth.module';
 import { SessionsModule } from './sessions/sessions.module';
 import { ResponseInterceptor } from './common/interceptors/response/response.interceptor';
-import { HttpExceptionFilter } from './common/filters/http-exception.filter';
+// import { HttpExceptionFilter } from './common/filters/http-exception.filter';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { join } from 'path';
 
 const REQUIRED_ENV = ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'JWT_SECRET'];
 
@@ -54,6 +56,14 @@ function validateEnv(env: Record<string, unknown>) {
         synchronize: config.get('DB_SYNCHRONIZE') === 'true',
       }),
     }),
+    ServeStaticModule.forRoot({
+      rootPath: join(__dirname, '..', 'public'),
+      serveRoot: '/',
+      serveStaticOptions: {
+        index: false,
+        dotfiles: 'deny',
+      },
+    }),
     UsuariosModule,
     PacientesModule,
     // AuthJwtModule,
@@ -73,7 +83,7 @@ function validateEnv(env: Record<string, unknown>) {
     { provide: APP_GUARD, useClass: SessionGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
     { provide: APP_INTERCEPTOR, useClass: ResponseInterceptor },
-    { provide: APP_FILTER, useClass: HttpExceptionFilter }
+    // { provide: APP_FILTER, useClass: HttpExceptionFilter }
   ],
 })
 export class AppModule {}
